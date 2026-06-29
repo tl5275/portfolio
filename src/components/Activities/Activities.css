@@ -1,0 +1,44 @@
+.activities-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.activities-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.activity-chip {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 100px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-primary);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Elastic bounce */
+}
+
+.activity-chip svg {
+  color: var(--accent-cyan);
+  transition: transform 0.3s;
+}
+
+.activity-chip:hover {
+  background: rgba(127, 0, 255, 0.08);
+  border-color: rgba(127, 0, 255, 0.3);
+  transform: scale(1.08) translateY(-4px);
+  box-shadow: 0 10px 25px rgba(127, 0, 255, 0.2);
+}
+
+.activity-chip:hover svg {
+  transform: rotate(15deg) scale(1.2);
+  color: var(--accent-purple);
+}

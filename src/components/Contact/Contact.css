@@ -1,0 +1,237 @@
+.contact-section {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.contact-info-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.contact-info-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.contact-details-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-item-card {
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.info-item-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(0, 114, 255, 0.08);
+  color: var(--accent-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  box-shadow: 0 0 10px rgba(0, 114, 255, 0.1);
+}
+
+.info-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-item-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.info-item-val {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.info-item-val:hover {
+  color: var(--accent-cyan);
+}
+
+.contact-form-card {
+  padding: 40px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+/* Floating Label Groups */
+.floating-group {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.floating-group .form-input {
+  padding-top: 22px;
+  padding-bottom: 8px;
+  height: 56px;
+}
+
+.floating-group .form-textarea {
+  padding-top: 24px;
+  padding-bottom: 12px;
+}
+
+.floating-group .form-label {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-transform: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  font-weight: 500;
+}
+
+.floating-group .form-textarea ~ .form-label {
+  top: 20px;
+}
+
+/* Floating labels up when focused or contains text */
+.floating-group .form-input:focus ~ .form-label,
+.floating-group .form-input:not(:placeholder-shown) ~ .form-label {
+  top: 6px;
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.floating-group .form-textarea:focus ~ .form-label,
+.floating-group .form-textarea:not(:placeholder-shown) ~ .form-label {
+  top: 6px;
+  font-size: 0.7rem;
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input, .form-textarea {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: auto !important;
+  width: 100%;
+}
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--accent-blue);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 0 15px rgba(0, 114, 255, 0.15);
+}
+
+/* Invalid error highlights */
+.form-input.invalid, .form-textarea.invalid {
+  border-color: #ff3b30;
+  box-shadow: 0 0 15px rgba(255, 59, 48, 0.15);
+}
+
+.form-input.invalid:focus, .form-textarea.invalid:focus {
+  border-color: #ff3b30;
+  box-shadow: 0 0 20px rgba(255, 59, 48, 0.25);
+}
+
+.form-textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.error-text {
+  font-size: 0.72rem;
+  color: #ff3b30;
+  margin-top: 4px;
+  text-align: left;
+  font-family: var(--font-mono);
+}
+
+.btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: none;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-submit:hover {
+  box-shadow: 0 8px 25px rgba(127, 0, 255, 0.4);
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.form-status-msg {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.form-status-msg.success {
+  background: rgba(52, 199, 89, 0.1);
+  color: #34c759;
+  border: 1px solid rgba(52, 199, 89, 0.2);
+}
+
+.form-status-msg.error {
+  background: rgba(255, 59, 48, 0.1);
+  color: #ff3b30;
+  border: 1px solid rgba(255, 59, 48, 0.2);
+}
+
+@media (max-width: 900px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
