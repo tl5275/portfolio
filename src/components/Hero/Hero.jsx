@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedinIn, FaRegEnvelope } from 'react-icons/fa';
 import { FiDownload, FiBriefcase } from 'react-icons/fi';
 import { resumeData } from '../../data/resumeData';
@@ -6,10 +7,10 @@ import Magnetic from '../Common/Magnetic';
 import './Hero.css';
 
 const PHRASES = [
-  "Designing RISC-V Processors",
   "Digital IC Design",
   "ASIC Physical Design",
   "RTL Development",
+  "RISC-V Processor Design",
   "Embedded Systems",
   "PCB Design",
   "RF & Microwave Engineering"
@@ -19,50 +20,18 @@ export default function Hero() {
   const { name, subtitle, github, linkedin, email, resumeUrl } = resumeData.personalInfo;
   
   const [phraseIdx, setPhraseIdx] = useState(0);
-  const [displayedText, setDisplayedText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [wordCount, setWordCount] = useState(0);
-  const [speed, setSpeed] = useState(250);
 
   const cardRef = useRef(null);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
-  // Word-by-word typing effect loop
+  // Phrase cycling effect loop
   useEffect(() => {
-    let timer;
-    const currentPhrase = PHRASES[phraseIdx];
-    const words = currentPhrase.split(" ");
-    
-    if (!isDeleting) {
-      timer = setTimeout(() => {
-        const nextWordCount = wordCount + 1;
-        setWordCount(nextWordCount);
-        setDisplayedText(words.slice(0, nextWordCount).join(" "));
-        setSpeed(200); // Speed to add next word
-        
-        if (nextWordCount === words.length) {
-          timer = setTimeout(() => {
-            setIsDeleting(true);
-            setSpeed(120); // Speed to delete word
-          }, 1800); // Pause on full phrase
-        }
-      }, speed);
-    } else {
-      timer = setTimeout(() => {
-        const nextWordCount = wordCount - 1;
-        setWordCount(nextWordCount);
-        setDisplayedText(words.slice(0, nextWordCount).join(" "));
-        
-        if (nextWordCount === 0) {
-          setIsDeleting(false);
-          setPhraseIdx((prev) => (prev + 1) % PHRASES.length);
-          setSpeed(350); // Pause before next phrase
-        }
-      }, speed);
-    }
+    const timer = setInterval(() => {
+      setPhraseIdx((prev) => (prev + 1) % PHRASES.length);
+    }, 3200);
 
-    return () => clearTimeout(timer);
-  }, [wordCount, isDeleting, phraseIdx, speed]);
+    return () => clearInterval(timer);
+  }, []);
 
   // Profile Card 3D tilt & parallax interaction
   const handleMouseMove = (e) => {
@@ -115,7 +84,19 @@ export default function Hero() {
         <h1 className="hero-name">{name}</h1>
         
         <div className="hero-typing-container">
-          <span className="hero-typing-text">{displayedText}</span>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={phraseIdx}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="hero-typing-text"
+              style={{ display: 'inline-block' }}
+            >
+              {PHRASES[phraseIdx]}
+            </motion.span>
+          </AnimatePresence>
         </div>
 
         <div className="hero-buttons">
@@ -125,6 +106,7 @@ export default function Hero() {
               Download Resume
             </a>
           </Magnetic>
+
           <Magnetic strength={0.25}>
             <a href="#projects" onClick={handleScrollToProjects} className="btn-secondary clickable-magnetic">
               <FiBriefcase size={18} />

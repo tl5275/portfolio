@@ -49,7 +49,12 @@ export const resumeData = {
         "Performed Python DEF layout database analysis for cell utilization and routing congestion."
       ],
       tools: ["Verilog HDL", "OpenLane2", "OpenROAD", "Yosys", "Sky130", "Magic", "KLayout"],
-      category: "ASIC & RTL"
+      category: "ASIC & RTL",
+      links: {
+        github: "https://github.com/tl5275/riscv-5stage-pipeline",
+        architecture: "https://github.com/tl5275/riscv-5stage-pipeline#architecture",
+        documentation: "https://github.com/tl5275/riscv-5stage-pipeline#documentation"
+      }
     },
     {
       id: "prosthetic-control",
@@ -73,7 +78,11 @@ export const resumeData = {
         "Implemented real-time motor control loops driven by muscle electrical activity signals."
       ],
       tools: ["EasyEDA", "ESP32-WROOM-32", "CH340C", "EMG Sensors", "PCB Design"],
-      category: "Embedded & PCB"
+      category: "Embedded & PCB",
+      links: {
+        github: "https://github.com/tl5275/prosthetic-control-board",
+        architecture: "https://github.com/tl5275/prosthetic-control-board#design"
+      }
     },
     {
       id: "radar-signal-processing",
@@ -97,7 +106,10 @@ export const resumeData = {
         "Developed a Python signal processing pipeline integrated with a CNN classifier for remote RF sensing and automated target recognition."
       ],
       tools: ["Python", "NumPy", "SciPy", "TensorFlow/Keras", "Radar Processing"],
-      category: "Signal Processing"
+      category: "Signal Processing",
+      links: {
+        github: "https://github.com/tl5275/radar-dsp-pipeline"
+      }
     },
     {
       id: "monopole-antenna",
@@ -122,7 +134,11 @@ export const resumeData = {
         "Co-authored a research journal paper on flexible RF and Microwave antenna designs."
       ],
       tools: ["HFSS", "MATLAB", "Python", "VNA", "Fabrication"],
-      category: "RF & Microwaves"
+      category: "RF & Microwaves",
+      links: {
+        github: "https://github.com/tl5275/flexible-monopole-antenna",
+        documentation: "https://github.com/tl5275/flexible-monopole-antenna#publication"
+      }
     }
   ],
   experience: [
@@ -169,45 +185,277 @@ export const resumeData = {
   ],
   skills: {
     programming: [
-      { name: "Verilog HDL", icon: "SiVerilog", proficiency: "95%", relatedTech: ["SystemVerilog", "FPGA", "RTL Design"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Python", icon: "DiPython", proficiency: "90%", relatedTech: ["NumPy", "SciPy", "TensorFlow", "Keras"], relatedProjects: ["Radar DSP Pipeline"] },
-      { name: "C", icon: "SiC", proficiency: "85%", relatedTech: ["Embedded C", "Bare-metal Drivers"], relatedProjects: ["Prosthetic Control Board", "Hyperloopin Telemetry"] }
+      { 
+        name: "Verilog HDL", 
+        icon: "SiVerilog", 
+        proficiency: "95%", 
+        relatedTech: ["SystemVerilog", "FPGA", "RTL Design"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Hardware Description Language used to model and design digital circuits at the register-transfer level.",
+        practicalApplication: "Designed synthesizable control unit and ALU logic in RISC-V processor."
+      },
+      { 
+        name: "Python", 
+        icon: "DiPython", 
+        proficiency: "90%", 
+        relatedTech: ["NumPy", "SciPy", "TensorFlow", "Keras"], 
+        relatedProjects: ["Radar DSP Pipeline"],
+        description: "High-level programming language used for scripting, data analysis, and machine learning models.",
+        practicalApplication: "Built FMCW radar processing pipeline and convolutional neural network classifier."
+      },
+      { 
+        name: "C", 
+        icon: "SiC", 
+        proficiency: "85%", 
+        relatedTech: ["Embedded C", "Bare-metal Drivers"], 
+        relatedProjects: ["Prosthetic Control Board", "Hyperloopin Telemetry"],
+        description: "Procedural language essential for low-level systems and resource-constrained microcontrollers.",
+        practicalApplication: "Developed biosensor acquisition and servo control loops on ESP32."
+      }
     ],
     asic: [
-      { name: "RTL Design", icon: "GiProcessor", proficiency: "90%", relatedTech: ["Verilog", "FSMs", "Pipelined Execution"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Logic Synthesis", icon: "GiCircuitry", proficiency: "88%", relatedTech: ["Yosys", "Design Compiler", "Cell Mapping"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Floorplanning", icon: "MdGridOn", proficiency: "85%", relatedTech: ["Pad Placement", "Core Aspect Ratio", "OpenLane2"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "CTS", icon: "TiFlowMerge", proficiency: "82%", relatedTech: ["TritonCTS", "Skew Optimization", "Clock Buffers"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "PDN", icon: "MdPower", proficiency: "85%", relatedTech: ["Power Straps", "IR Drop Analysis", "VDD/GND Rail Routing"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Placement & Routing", icon: "BsGrid3X3", proficiency: "90%", relatedTech: ["TritonRoute", "Detail Routing", "Congestion Check"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "STA", icon: "IoMdTimer", proficiency: "88%", relatedTech: ["OpenSTA", "Timing Constraints (SDC)", "Slack Clearance"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "DRC & LVS", icon: "AiOutlineFileSearch", proficiency: "90%", relatedTech: ["Magic", "Netgen", "KLayout", "Sign-off checks"], relatedProjects: ["RISC-V 5-Stage Processor"] }
+      { 
+        name: "RTL Design", 
+        icon: "GiProcessor", 
+        proficiency: "90%", 
+        relatedTech: ["Verilog", "FSMs", "Pipelined Execution"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Logic design style modeling digital signals flowing between hardware registers on every clock cycle.",
+        practicalApplication: "Structured 5-stage pipelined execution core with hazard detection and forwarding."
+      },
+      { 
+        name: "Logic Synthesis", 
+        icon: "GiCircuitry", 
+        proficiency: "88%", 
+        relatedTech: ["Yosys", "Design Compiler", "Cell Mapping"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Translating structural RTL code into networks of logic gates mapped to a target cell library.",
+        practicalApplication: "Automated logic mapping using Yosys on Sky130 PDK standard cell libraries."
+      },
+      { 
+        name: "Floorplanning", 
+        icon: "MdGridOn", 
+        proficiency: "85%", 
+        relatedTech: ["Pad Placement", "Core Aspect Ratio", "OpenLane2"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Configuring the core layout area, aspect ratio, row grids, and physical placement of IO pads.",
+        practicalApplication: "Optimized pad positioning and power distribution grid in OpenLane2."
+      },
+      { 
+        name: "CTS", 
+        icon: "TiFlowMerge", 
+        proficiency: "82%", 
+        relatedTech: ["TritonCTS", "Skew Optimization", "Clock Buffers"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Constructing balanced clock trees to distribute clock signals with minimum skew and latency.",
+        practicalApplication: "Configured clock buffers in OpenLane to achieve zero timing skew."
+      },
+      { 
+        name: "PDN", 
+        icon: "MdPower", 
+        proficiency: "85%", 
+        relatedTech: ["Power Straps", "IR Drop Analysis", "VDD/GND Rail Routing"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Routing power (VDD) and ground (VSS) rings, stripes, and rails across the silicon substrate.",
+        practicalApplication: "Sized power straps to minimize IR voltage drop across standard cell rows."
+      },
+      { 
+        name: "Placement & Routing", 
+        icon: "BsGrid3X3", 
+        proficiency: "90%", 
+        relatedTech: ["TritonRoute", "Detail Routing", "Congestion Check"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Positioning cell instances and routing signal nets to satisfy layout design rules.",
+        practicalApplication: "Detailed routing of multi-layer interconnects using TritonRoute."
+      },
+      { 
+        name: "STA", 
+        icon: "IoMdTimer", 
+        proficiency: "88%", 
+        relatedTech: ["OpenSTA", "Timing Constraints (SDC)", "Slack Clearance"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Validating setup and hold timing constraints across all paths under worst/best corners.",
+        practicalApplication: "Resolved timing violations under worst-case corner models in OpenSTA."
+      },
+      { 
+        name: "DRC & LVS", 
+        icon: "AiOutlineFileSearch", 
+        proficiency: "90%", 
+        relatedTech: ["Magic", "Netgen", "KLayout", "Sign-off checks"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Physical verification verifying layout rules (DRC) and matching layout to netlist schematics (LVS).",
+        practicalApplication: "Sign-off checks using Magic (DRC) and Netgen (LVS) for tapeout clearance."
+      }
     ],
     eda: [
-      { name: "OpenLane2", icon: "SiGnu", proficiency: "90%", relatedTech: ["OpenROAD", "Yosys", "ASIC Automation"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "OpenROAD", icon: "FiCpu", proficiency: "88%", relatedTech: ["CTS", "STA", "Global Routing"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Yosys", icon: "GiCogs", proficiency: "92%", relatedTech: ["Logic Mapping", "RTL Synthesis"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "Magic", icon: "GiWarlockStaff", proficiency: "85%", relatedTech: ["GDSII Extraction", "DRC Sign-off"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "KLayout", icon: "MdDraw", proficiency: "88%", relatedTech: ["GDSII Viewer", "LVS Debugging"], relatedProjects: ["RISC-V 5-Stage Processor"] },
-      { name: "GTKWave", icon: "VscGraph", proficiency: "95%", relatedTech: ["Waveform Simulation", "VCD traces"], relatedProjects: ["RISC-V 5-Stage Processor", "Prosthetic Control Board"] }
+      { 
+        name: "OpenLane2", 
+        icon: "SiGnu", 
+        proficiency: "90%", 
+        relatedTech: ["OpenROAD", "Yosys", "ASIC Automation"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Automated RTL-to-GDSII flow script coordinating multiple open-source EDA tools.",
+        practicalApplication: "Customized synthesis and floorplanning recipes for custom CPU."
+      },
+      { 
+        name: "OpenROAD", 
+        icon: "FiCpu", 
+        proficiency: "88%", 
+        relatedTech: ["CTS", "STA", "Global Routing"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Open-source autonomous silicon layout system from synthesis to routing.",
+        practicalApplication: "Executed placement, clock tree synthesis, and global routing stages."
+      },
+      { 
+        name: "Yosys", 
+        icon: "GiCogs", 
+        proficiency: "92%", 
+        relatedTech: ["Logic Mapping", "RTL Synthesis"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Open-source framework for RTL synthesis, logic optimization, and cell mapping.",
+        practicalApplication: "Mapped behavioral Verilog logic to Sky130 library primitives."
+      },
+      { 
+        name: "Magic", 
+        icon: "GiWarlockStaff", 
+        proficiency: "85%", 
+        relatedTech: ["GDSII Extraction", "DRC Sign-off"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "Interactive layout editor, design rule checker, and parasitic extractor.",
+        practicalApplication: "Extracted post-layout netlists for LVS check and verified spacing limits."
+      },
+      { 
+        name: "KLayout", 
+        icon: "MdDraw", 
+        proficiency: "88%", 
+        relatedTech: ["GDSII Viewer", "LVS Debugging"], 
+        relatedProjects: ["RISC-V 5-Stage Processor"],
+        description: "GDSII stream format viewer, editor, and physical layout comparator.",
+        practicalApplication: "Inspected final manufacturing database patterns and ran LVS checks."
+      },
+      { 
+        name: "GTKWave", 
+        icon: "VscGraph", 
+        proficiency: "95%", 
+        relatedTech: ["Waveform Simulation", "VCD traces"], 
+        relatedProjects: ["RISC-V 5-Stage Processor", "Prosthetic Control Board"],
+        description: "Fully-featured wave viewer for analyzing digital logic simulation traces.",
+        practicalApplication: "Inspected register and ALU output changes from instruction trace dumps."
+      }
     ],
     embedded: [
-      { name: "STM32CubeIDE", icon: "SiStmicroelectronics", proficiency: "85%", relatedTech: ["HAL Drivers", "STM32F4", "Interrupts"], relatedProjects: ["Hyperloopin Telemetry"] },
-      { name: "ESP32", icon: "SiExpress", proficiency: "90%", relatedTech: ["FreeRTOS", "BLE Telemetry", "ESP-IDF"], relatedProjects: ["Prosthetic Control Board", "Hyperloopin Telemetry"] },
-      { name: "Arduino", icon: "SiArduino", proficiency: "95%", relatedTech: ["Prototyping", "Shields Interfacing"], relatedProjects: ["Automation Club Projects"] },
-      { name: "UART", icon: "BiTransfer", proficiency: "92%", relatedTech: ["Baud rate setup", "Hardware flow control"], relatedProjects: ["Prosthetic Control Board"] },
-      { name: "SPI", icon: "BsCode", proficiency: "90%", relatedTech: ["Master-Slave setup", "DMA bus speed"], relatedProjects: ["Hyperloopin Telemetry"] },
-      { name: "I2C", icon: "TbHierarchy", proficiency: "92%", relatedTech: ["Multi-drop bus", "Pull-up resistor sizing"], relatedProjects: ["Prosthetic Control Board"] }
+      { 
+        name: "STM32CubeIDE", 
+        icon: "SiStmicroelectronics", 
+        proficiency: "85%", 
+        relatedTech: ["HAL Drivers", "STM32F4", "Interrupts"], 
+        relatedProjects: ["Hyperloopin Telemetry"],
+        description: "Integrated development environment for configuration and debugging of STM32 MCUs.",
+        practicalApplication: "Coded SPI/UART data acquisition drivers for Hyperloop telemetry."
+      },
+      { 
+        name: "ESP32", 
+        icon: "SiExpress", 
+        proficiency: "90%", 
+        relatedTech: ["FreeRTOS", "BLE Telemetry", "ESP-IDF"], 
+        relatedProjects: ["Prosthetic Control Board", "Hyperloopin Telemetry"],
+        description: "Low-cost, low-power system-on-chip with integrated Wi-Fi and dual-mode Bluetooth.",
+        practicalApplication: "Structured FreeRTOS tasks to transmit real-time bio-signal statistics."
+      },
+      { 
+        name: "Arduino", 
+        icon: "SiArduino", 
+        proficiency: "95%", 
+        relatedTech: ["Prototyping", "Shields Interfacing"], 
+        relatedProjects: ["Automation Club Projects"],
+        description: "Open-source electronics prototyping platform based on flexible hardware and software.",
+        practicalApplication: "Built automation club actuator controls and sensor configurations."
+      },
+      { 
+        name: "UART", 
+        icon: "BiTransfer", 
+        proficiency: "92%", 
+        relatedTech: ["Baud rate setup", "Hardware flow control"], 
+        relatedProjects: ["Prosthetic Control Board"],
+        description: "Asynchronous serial communication protocol for point-to-point hardware connection.",
+        practicalApplication: "Transmitted EMG sensor values to host processor for live logging."
+      },
+      { 
+        name: "SPI", 
+        icon: "BsCode", 
+        proficiency: "90%", 
+        relatedTech: ["Master-Slave setup", "DMA bus speed"], 
+        relatedProjects: ["Hyperloopin Telemetry"],
+        description: "High-speed synchronous serial data protocol for short-distance chip connection.",
+        practicalApplication: "Interfaced high-resolution ADC chips with ESP32 board."
+      },
+      { 
+        name: "I2C", 
+        icon: "TbHierarchy", 
+        proficiency: "92%", 
+        relatedTech: ["Multi-drop bus", "Pull-up resistor sizing"], 
+        relatedProjects: ["Prosthetic Control Board"],
+        description: "Synchronous multi-controller, multi-target packet switched bus protocol.",
+        practicalApplication: "Read sensor configuration parameters from onboard EEPROM storage."
+      }
     ],
     pcb: [
-      { name: "Altium Designer", icon: "SiAltiumdesigner", proficiency: "88%", relatedTech: ["Multi-layer routing", "High-speed traces"], relatedProjects: ["Altium Certification Project"] },
-      { name: "EasyEDA", icon: "DiWebplatform", proficiency: "95%", relatedTech: ["LCSC components", "JLCPCB fabric"], relatedProjects: ["Prosthetic Control Board"] }
+      { 
+        name: "Altium Designer", 
+        icon: "SiAltiumdesigner", 
+        proficiency: "88%", 
+        relatedTech: ["Multi-layer routing", "High-speed traces"], 
+        relatedProjects: ["Altium Certification Project"],
+        description: "Professional PCB and electronic design automation software system.",
+        practicalApplication: "Routed high-speed, multi-layer board stackups with trace impedance control."
+      },
+      { 
+        name: "EasyEDA", 
+        icon: "DiWebplatform", 
+        proficiency: "95%", 
+        relatedTech: ["LCSC components", "JLCPCB fabric"], 
+        relatedProjects: ["Prosthetic Control Board"],
+        description: "Web-based EDA tool suite for schematic capture, simulation, and PCB design.",
+        practicalApplication: "Designed 2-layer mixed-signal EMG sensing prosthetic control board."
+      }
     ],
     simulation: [
-      { name: "HFSS", icon: "GiSatelliteDish", proficiency: "85%", relatedTech: ["FEM Electromagnetics", "S11 Return Loss"], relatedProjects: ["Flexible Planar Monopole Antenna"] },
-      { name: "MATLAB", icon: "SiMathworks", proficiency: "82%", relatedTech: ["Signal Processing", "Matrix algorithms"], relatedProjects: ["Monopole Antenna", "Radar DSP"] },
-      { name: "LTSpice", icon: "GiWaveform", proficiency: "90%", relatedTech: ["Analog filtering", "Transient sweeps"], relatedProjects: ["Prosthetic Control Board"] },
-      { name: "Proteus", icon: "GiLogicGateAnd", proficiency: "85%", relatedTech: ["Virtual hardware debugger", "Schematic layout"], relatedProjects: ["Automation Club Projects"] }
+      { 
+        name: "HFSS", 
+        icon: "GiSatelliteDish", 
+        proficiency: "85%", 
+        relatedTech: ["FEM Electromagnetics", "S11 Return Loss"], 
+        relatedProjects: ["Flexible Planar Monopole Antenna"],
+        description: "Full-wave 3D electromagnetic field solver for high-frequency RF design.",
+        practicalApplication: "Simulated 2.4 GHz polyimide planar monopole return loss and gain patterns."
+      },
+      { 
+        name: "MATLAB", 
+        icon: "SiMathworks", 
+        proficiency: "82%", 
+        relatedTech: ["Signal Processing", "Matrix algorithms"], 
+        relatedProjects: ["Monopole Antenna", "Radar DSP"],
+        description: "Numerical computing environment and programming language for algorithm design.",
+        practicalApplication: "Calculated radar range-Doppler matrices and clutter mitigation models."
+      },
+      { 
+        name: "LTSpice", 
+        icon: "GiWaveform", 
+        proficiency: "90%", 
+        relatedTech: ["Analog filtering", "Transient sweeps"], 
+        relatedProjects: ["Prosthetic Control Board"],
+        description: "High-performance SPICE simulation software for schematic circuit analysis.",
+        practicalApplication: "Designed and simulated EMG active bandpass filter and gain stages."
+      },
+      { 
+        name: "Proteus", 
+        icon: "GiLogicGateAnd", 
+        proficiency: "85%", 
+        relatedTech: ["Virtual hardware debugger", "Schematic layout"], 
+        relatedProjects: ["Automation Club Projects"],
+        description: "Simulation and co-simulation tool suite for digital, microcontrollers, and PCB layouts.",
+        practicalApplication: "Simulated microchip logic behavior and sensor interface timing."
+      }
     ]
   },
   certifications: [

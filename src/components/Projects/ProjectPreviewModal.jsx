@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { FiX, FiCpu, FiSliders, FiShield, FiCheckCircle } from 'react-icons/fi';
+import { FiX, FiCpu, FiSliders, FiShield, FiCheckCircle, FiFileText } from 'react-icons/fi';
+import { FaGithub } from 'react-icons/fa';
 
 export default function ProjectPreviewModal({ project, onClose }) {
   const [activeTab, setActiveTab] = useState('overview');
@@ -134,17 +135,61 @@ export default function ProjectPreviewModal({ project, onClose }) {
           {tabContent[activeTab]}
         </div>
 
-        {/* Tech tags */}
-        <div className="modal-tools-section">
-          <h4 className="modal-details-title" style={{ marginTop: 0 }}>Technology Stack</h4>
-          <div className="project-tools">
-            {project.tools.map((tool) => (
-              <span key={tool} className="tool-badge" style={{ padding: '6px 14px', fontSize: '0.8rem' }}>
-                {tool}
-              </span>
-            ))}
+        {/* Tech tags & Links */}
+        <div className="modal-tools-section" style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <div>
+            <h4 className="modal-details-title" style={{ marginTop: 0 }}>Technology Stack</h4>
+            <div className="project-tools">
+              {project.tools.map((tool) => (
+                <span key={tool} className="tool-badge" style={{ padding: '6px 14px', fontSize: '0.8rem' }}>
+                  {tool}
+                </span>
+              ))}
+            </div>
           </div>
+
+          {project.links && (
+            <div>
+              <h4 className="modal-details-title" style={{ marginTop: 0 }}>Project Resources</h4>
+              <div className="project-links-row" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '8px' }}>
+                {project.links.github && (
+                  <a 
+                    href={project.links.github} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="project-link-btn"
+                    aria-label={`Open GitHub repository for ${project.title}`}
+                  >
+                    <FaGithub /> GitHub Repository
+                  </a>
+                )}
+                {project.links.architecture && (
+                  <a 
+                    href={project.links.architecture} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="project-link-btn"
+                    aria-label={`Open architecture details for ${project.title}`}
+                  >
+                    <FiCpu /> Architecture Diagram
+                  </a>
+                )}
+                {project.links.documentation && (
+                  <a 
+                    href={project.links.documentation} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="project-link-btn"
+                    aria-label={`Open documentation for ${project.title}`}
+                  >
+                    <FiFileText /> Project Documentation
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
         </div>
+
       </motion.div>
     </motion.div>
   );

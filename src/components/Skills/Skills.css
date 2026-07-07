@@ -94,12 +94,18 @@
   transition: all 0.3s ease;
 }
 
-.skill-badge:hover {
+.skill-badge:hover,
+.skill-badge-wrapper:focus-visible .skill-badge {
   background: rgba(0, 114, 255, 0.08);
-  border-color: rgba(0, 114, 255, 0.3);
+  border-color: rgba(0, 242, 254, 0.4);
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(0, 114, 255, 0.15);
+  box-shadow: 0 5px 15px rgba(0, 114, 255, 0.15), 0 0 10px rgba(0, 242, 254, 0.2);
+  outline: none;
+}
+
+.skill-badge-wrapper:focus-visible {
+  outline: none;
 }
 
 .skill-badge-wrapper {
@@ -107,13 +113,7 @@
 }
 
 /* Tooltip container styling */
-.skill-tooltip {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-bottom: 12px;
-  width: 250px;
+.portal-tooltip {
   padding: 16px;
   background: rgba(8, 8, 18, 0.96) !important;
   backdrop-filter: blur(16px);
@@ -121,13 +121,46 @@
   border: 1px solid rgba(0, 242, 254, 0.25) !important;
   border-radius: 14px;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 
-              0 0 20px rgba(0, 242, 254, 0.1) !important;
-  z-index: 100;
-  pointer-events: none;
+              0 0 20px rgba(0, 242, 254, 0.15) !important;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
+
+/* Tooltip arrow indicator */
+.tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.arrow-bottom {
+  bottom: -6px;
+  border-top: 6px solid rgba(0, 242, 254, 0.25);
+}
+
+.arrow-top {
+  top: -6px;
+  border-bottom: 6px solid rgba(0, 242, 254, 0.25);
+}
+
+.tooltip-description-text {
+  color: #c1c1c9;
+  line-height: 1.45;
+  font-size: 0.75rem;
+}
+
+.tooltip-application-text {
+  color: var(--accent-cyan);
+  line-height: 1.45;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 
 .tooltip-header {
   display: flex;

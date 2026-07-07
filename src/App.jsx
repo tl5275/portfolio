@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 
@@ -16,8 +16,11 @@ import Certifications from './components/Certifications/Certifications';
 import Activities from './components/Activities/Activities';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
-import Canvas3D from './components/Canvas3D/Canvas3D';
 import PCBBackground from './components/Background/PCBBackground';
+
+// Lazy load heavy 3D R3F/WebGL Canvas to minimize bundle size
+const Canvas3D = lazy(() => import('./components/Canvas3D/Canvas3D'));
+
 
 import './App.css';
 
@@ -174,11 +177,21 @@ export default function App() {
                   background: 'rgba(255, 255, 255, 0.01)',
                   border: '1px dashed rgba(255, 255, 255, 0.05)',
                   borderRadius: '16px',
-                  overflow: 'hidden'
+                  overflow: 'hidden',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}
               >
-                <Canvas3D />
+                <Suspense fallback={
+                  <div style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
+                    Loading Substrate 3D Module...
+                  </div>
+                }>
+                  <Canvas3D />
+                </Suspense>
               </div>
+
             </div>
 
             <About />

@@ -1,228 +1,170 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { FiSend, FiMail, FiPhone, FiMapPin, FiCheckCircle } from 'react-icons/fi';
-import emailjs from '@emailjs/browser';
+import { FiMail, FiPhone, FiMapPin, FiFileText, FiDownload, FiExternalLink } from 'react-icons/fi';
+import { FaLinkedinIn, FaGithub } from 'react-icons/fa';
 import { resumeData } from '../../data/resumeData';
-import Magnetic from '../Common/Magnetic';
 import './Contact.css';
 
 export default function Contact() {
-  const { email, phone } = resumeData.personalInfo;
-  
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-
-  const [errors, setErrors] = useState({});
-  const [isSending, setIsSending] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
-  const [statusMsg, setStatusMsg] = useState('');
-  const [shakeTrigger, setShakeTrigger] = useState(0);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) {
-      setErrors(prev => ({ ...prev, [name]: '' }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-    if (!formData.name.trim()) newErrors.name = 'Name is required';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = 'Please enter a valid email address';
-    }
-    if (!formData.subject.trim()) newErrors.subject = 'Subject is required';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!validateForm()) {
-      // Trigger validation error shake
-      setShakeTrigger(prev => prev + 1);
-      return;
-    }
-
-    setIsSending(true);
-    setStatus(null);
-
-    // Read keys from Vite environment variables (fallback to simulation)
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-    if (serviceId && templateId && publicKey) {
-      emailjs.send(serviceId, templateId, formData, publicKey)
-        .then(() => {
-          setIsSending(false);
-          setStatus('success');
-          setStatusMsg('Your message was delivered successfully! I will reach out soon.');
-          setFormData({ name: '', email: '', subject: '', message: '' });
-        })
-        .catch((err) => {
-          console.error('EmailJS error:', err);
-          setIsSending(false);
-          setStatus('error');
-          setStatusMsg('Failed to send message. Please email me directly.');
-          setShakeTrigger(prev => prev + 1);
-        });
-    } else {
-      // Simulation mode
-      setTimeout(() => {
-        setIsSending(false);
-        setStatus('success');
-        setStatusMsg('Simulation: Message submitted successfully! (Environment variables VITE_EMAILJS_* not configured yet).');
-        console.log('Submitted Contact Form Data (Simulation):', formData);
-        setFormData({ name: '', email: '', subject: '', message: '' });
-      }, 1500);
-    }
-  };
+  const { email, phone, linkedin, github, resumeUrl } = resumeData.personalInfo;
 
   return (
     <section id="contact" className="contact-section">
-      {/* Left Column: Info panels */}
-      <div className="contact-info-panel">
-        <div className="section-title-container">
-          <span className="section-num">07 // CORRESPONDENCE</span>
-          <h2 className="section-title">Get In Touch</h2>
-        </div>
-
-        <p className="contact-info-desc">
-          I am currently open to internship, research, and junior engineering opportunities in Digital IC Design, RTL design, ASIC physical flow, and Embedded hardware. Feel free to reach out via the form or contact me directly.
-        </p>
-
-        <div className="contact-details-cards">
-          <div className="info-item-card glass-panel">
-            <div className="info-item-icon"><FiMail /></div>
-            <div className="info-item-text">
-              <span className="info-item-label">Direct Email</span>
-              <a href={`mailto:${email}`} className="info-item-val">{email}</a>
-            </div>
+      <div className="contact-container">
+        
+        {/* Left Column: Get in touch & Availability */}
+        <div className="contact-left-col">
+          <div className="section-title-container">
+            <span className="section-num">07 // CORRESPONDENCE</span>
+            <h2 className="section-title">Get In Touch</h2>
           </div>
 
-          <div className="info-item-card glass-panel">
-            <div className="info-item-icon"><FiPhone /></div>
-            <div className="info-item-text">
-              <span className="info-item-label">Direct Phone</span>
-              <a href={`tel:${phone}`} className="info-item-val">{phone}</a>
-            </div>
-          </div>
+          <p className="contact-intro-text">
+            I am currently seeking opportunities to apply my skills in RTL Design, ASIC Physical Design flow, and Embedded Hardware development. Whether you'd like to discuss a potential role, review my work, or collaborate on silicon architectures, let's connect.
+          </p>
 
-          <div className="info-item-card glass-panel">
-            <div className="info-item-icon"><FiMapPin /></div>
-            <div className="info-item-text">
-              <span className="info-item-label">Current Base</span>
-              <span className="info-item-val" style={{ pointerEvents: 'none' }}>India</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Right Column: Contact form */}
-      <motion.form 
-        key={shakeTrigger}
-        animate={shakeTrigger ? { x: [0, -10, 10, -10, 10, -5, 5, 0] } : {}}
-        transition={{ duration: 0.4 }}
-        className="contact-form-card glass-panel"
-        onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-10%" }}
-      >
-        {/* Name Floating Group */}
-        <div className="form-group floating-group">
-          <input 
-            type="text" 
-            id="name"
-            name="name" 
-            value={formData.name}
-            onChange={handleChange}
-            placeholder=" "
-            className={`form-input ${errors.name ? 'invalid' : ''}`}
-          />
-          <label className="form-label" htmlFor="name">Full Name</label>
-          {errors.name && <span className="error-text">{errors.name}</span>}
-        </div>
-
-        {/* Email Floating Group */}
-        <div className="form-group floating-group">
-          <input 
-            type="email" 
-            id="email"
-            name="email" 
-            value={formData.email}
-            onChange={handleChange}
-            placeholder=" "
-            className={`form-input ${errors.email ? 'invalid' : ''}`}
-          />
-          <label className="form-label" htmlFor="email">Email Address</label>
-          {errors.email && <span className="error-text">{errors.email}</span>}
-        </div>
-
-        {/* Subject Floating Group */}
-        <div className="form-group floating-group">
-          <input 
-            type="text" 
-            id="subject"
-            name="subject" 
-            value={formData.subject}
-            onChange={handleChange}
-            placeholder=" "
-            className={`form-input ${errors.subject ? 'invalid' : ''}`}
-          />
-          <label className="form-label" htmlFor="subject">Subject</label>
-          {errors.subject && <span className="error-text">{errors.subject}</span>}
-        </div>
-
-        {/* Message Floating Group */}
-        <div className="form-group floating-group">
-          <textarea 
-            id="message"
-            name="message" 
-            value={formData.message}
-            onChange={handleChange}
-            placeholder=" "
-            className={`form-textarea ${errors.message ? 'invalid' : ''}`}
-          />
-          <label className="form-label" htmlFor="message">Detailed Message</label>
-          {errors.message && <span className="error-text">{errors.message}</span>}
-        </div>
-
-        <Magnetic strength={0.15}>
-          <button 
-            type="submit" 
-            disabled={isSending} 
-            className="btn-submit clickable-magnetic"
-          >
-            {isSending ? 'Transmitting...' : (
-              <>
-                <FiSend /> Send Message
-              </>
-            )}
-          </button>
-        </Magnetic>
-
-        {status && (
+          {/* Availability Status Badge Card */}
           <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className={`form-status-msg ${status === 'success' ? 'success' : 'error'}`}
+            className="availability-badge-card glass-panel"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
           >
-            {status === 'success' && <FiCheckCircle style={{ marginRight: '6px', verticalAlign: 'middle' }} />}
-            {statusMsg}
+            <div className="availability-status">
+              <span className="pulse-green-dot">🟢</span>
+              <span className="availability-title">Available for:</span>
+            </div>
+            <ul className="availability-list">
+              <li>Summer Internships</li>
+              <li>Digital IC Design</li>
+              <li>RTL Design</li>
+              <li>ASIC Physical Design</li>
+              <li>Embedded Systems</li>
+            </ul>
           </motion.div>
-        )}
-      </motion.form>
+        </div>
+
+        {/* Right Column: Premium Contact Cards */}
+        <div className="contact-right-col">
+          <div className="contact-cards-grid">
+            
+            {/* Email Card */}
+            <motion.a 
+              href={`mailto:${email}`}
+              className="contact-card glass-panel clickable-card"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              aria-label={`Send email to ${email}`}
+            >
+              <div className="card-icon-wrapper"><FiMail /></div>
+              <div className="card-details">
+                <span className="card-label">Email</span>
+                <span className="card-value">{email}</span>
+              </div>
+              <div className="card-arrow" aria-hidden="true"><FiExternalLink /></div>
+            </motion.a>
+
+            {/* Phone Card */}
+            <motion.a 
+              href={`tel:${phone}`}
+              className="contact-card glass-panel clickable-card"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              aria-label={`Call phone number ${phone}`}
+            >
+              <div className="card-icon-wrapper"><FiPhone /></div>
+              <div className="card-details">
+                <span className="card-label">Phone</span>
+                <span className="card-value">{phone}</span>
+              </div>
+              <div className="card-arrow" aria-hidden="true"><FiExternalLink /></div>
+            </motion.a>
+
+            {/* LinkedIn Card */}
+            <motion.a 
+              href={linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card glass-panel clickable-card"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              aria-label="Open LinkedIn Profile in new tab"
+            >
+              <div className="card-icon-wrapper"><FaLinkedinIn /></div>
+              <div className="card-details">
+                <span className="card-label">LinkedIn</span>
+                <span className="card-value">tufan-layek-835828326</span>
+              </div>
+              <div className="card-arrow" aria-hidden="true"><FiExternalLink /></div>
+            </motion.a>
+
+            {/* GitHub Card */}
+            <motion.a 
+              href={github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-card glass-panel clickable-card"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              aria-label="Open GitHub Profile in new tab"
+            >
+              <div className="card-icon-wrapper"><FaGithub /></div>
+              <div className="card-details">
+                <span className="card-label">GitHub</span>
+                <span className="card-value">tl5275</span>
+              </div>
+              <div className="card-arrow" aria-hidden="true"><FiExternalLink /></div>
+            </motion.a>
+
+            {/* Resume Card (Preview + Download Action) */}
+            <motion.div 
+              className="contact-card glass-panel resume-card"
+              whileHover={{ y: -5, scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              <div className="card-icon-wrapper"><FiFileText /></div>
+              <div className="card-details resume-card-details">
+                <span className="card-label">Curriculum Vitae</span>
+                <div className="resume-actions">
+                  <a 
+                    href={resumeUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="resume-action-link"
+                    aria-label="Preview resume PDF in a new tab"
+                  >
+                    Preview Resume <FiExternalLink size={12} style={{ marginLeft: '4px' }} />
+                  </a>
+                  <a 
+                    href={resumeUrl} 
+                    download="Tufan_Layek_Resume.pdf"
+                    className="resume-action-btn"
+                    aria-label="Download resume PDF"
+                  >
+                    <FiDownload size={12} style={{ marginRight: '4px' }} /> Download
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Location Card */}
+            <motion.div 
+              className="contact-card glass-panel location-card"
+              whileHover={{ y: -3 }}
+              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            >
+              <div className="card-icon-wrapper"><FiMapPin /></div>
+              <div className="card-details">
+                <span className="card-label">Location</span>
+                <span className="card-value">India</span>
+              </div>
+            </motion.div>
+
+          </div>
+        </div>
+
+      </div>
     </section>
   );
 }

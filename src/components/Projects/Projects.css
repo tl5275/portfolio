@@ -63,9 +63,11 @@
   transition: left 0.8s ease-in-out;
 }
 
-.project-card:hover {
-  border-color: rgba(0, 114, 255, 0.3);
+.project-card:hover,
+.project-card:focus-visible {
+  border-color: rgba(0, 114, 255, 0.4);
   box-shadow: 0 20px 45px -10px rgba(0, 114, 255, 0.22);
+  outline: none;
 }
 
 .project-card-header {
@@ -100,7 +102,7 @@
 .project-footer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
   position: relative;
   z-index: 2;
 }
@@ -331,7 +333,7 @@
 .flow-steps {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   position: relative;
 }
 
@@ -354,13 +356,13 @@
 }
 
 .flow-step-dot {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.15);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -390,25 +392,28 @@
 
 .flow-step-name {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #fff;
+  line-height: 1.1;
 }
 
 .flow-step-desc {
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   color: var(--text-secondary);
+  line-height: 1.2;
 }
 
 .flow-step-connector {
   position: absolute;
-  left: 10px;
-  top: 22px;
+  left: 9px;
+  top: 20px;
   width: 2px;
-  height: 16px;
+  height: 8px;
   background: rgba(255, 255, 255, 0.05);
   z-index: 1;
 }
+
 
 .flow-connector-fill {
   width: 100%;
@@ -640,3 +645,48 @@
     padding: 6px 12px;
   }
 }
+
+/* Secondary & Featured Project link buttons */
+.project-links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 5;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 5px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.project-link-btn:hover {
+  background: rgba(0, 242, 254, 0.06);
+  border-color: rgba(0, 242, 254, 0.25);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 242, 254, 0.1);
+}
+
+.project-link-btn svg {
+  font-size: 0.85rem;
+  transition: transform 0.2s;
+}
+
+.project-link-btn:hover svg {
+  transform: scale(1.1);
+}
+

@@ -1,31 +1,38 @@
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
+import React, { useRef, useState, useEffect } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { FiArrowRight, FiCpu, FiGitBranch, FiSliders } from 'react-icons/fi';
 import Magnetic from '../Common/Magnetic';
 
 const FLOW_STEPS = [
-  { label: 'RTL', desc: 'Verilog Core & Registers' },
-  { label: 'Synthesis', desc: 'Gate Netlist (Yosys)' },
-  { label: 'Floorplan', desc: 'Core Die & Power Ring' },
+  { label: 'RTL', desc: 'Structural Verilog Core' },
+  { label: 'Logic Synthesis', desc: 'Gate Netlist (Yosys)' },
+  { label: 'Floorplanning', desc: 'Core Die & Power Ring' },
+  { label: 'Placement', desc: 'Standard Cell Alignment' },
   { label: 'CTS', desc: 'Clock Tree Synthesis' },
-  { label: 'Routing', desc: 'Signal Track Allocation' },
-  { label: 'GDSII', desc: 'Manufacturing Database' }
+  { label: 'Routing', desc: 'Signal Interconnects' },
+  { label: 'STA', desc: 'Timing Signoff (OpenSTA)' },
+  { label: 'DRC', desc: 'Physical Design Rules' },
+  { label: 'LVS', desc: 'Netlist Equivalency' },
+  { label: 'GDSII', desc: 'Manufacturing Layout' }
 ];
 
 export default function FeaturedProject({ project, onViewDetails }) {
   const containerRef = useRef(null);
   const [activeStep, setActiveStep] = useState(0);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start center", "end center"]
-  });
+  // Detect when the featured project is visible in the viewport
+  const isInView = useInView(containerRef, { once: false, amount: 0.25 });
 
-  useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    // Map scroll progress (0.1 to 0.9) to 6 steps
-    const step = Math.floor(latest * 6.5);
-    setActiveStep(Math.min(Math.max(step, 0), 5));
-  });
+  // Auto-play the pipeline animation step-by-step when visible
+  useEffect(() => {
+    if (!isInView) return;
+
+    const interval = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % FLOW_STEPS.length);
+    }, 2200);
+
+    return () => clearInterval(interval);
+  }, [isInView]);
 
   if (!project) return null;
 
@@ -77,10 +84,12 @@ export default function FeaturedProject({ project, onViewDetails }) {
               className="btn-primary clickable-magnetic"
               onClick={onViewDetails}
               style={{ padding: '12px 28px' }}
+              aria-label="View processor exploration details"
             >
-              Exploration Details <FiArrowRight />
+              Explore Project <FiArrowRight />
             </button>
           </Magnetic>
+
         </div>
 
         {/* Right Side: OpenLane Visualizer & Chip Illustration */}
@@ -91,18 +100,18 @@ export default function FeaturedProject({ project, onViewDetails }) {
               <motion.div 
                 className="chip-core"
                 animate={{
-                  boxShadow: activeStep === 5 
+                  boxShadow: activeStep === 9 
                     ? "0 0 25px var(--accent-cyan)" 
                     : "0 0 10px rgba(0, 242, 254, 0.2)",
-                  borderColor: activeStep === 5 ? "var(--accent-cyan)" : "rgba(255,255,255,0.1)"
+                  borderColor: activeStep === 9 ? "var(--accent-cyan)" : "rgba(255,255,255,0.1)"
                 }}
                 transition={{ duration: 0.3 }}
               >
                 <div className="core-grid">
                   <div className={`core-block alu ${activeStep >= 1 ? 'active' : ''}`}><FiCpu /><span>ALU</span></div>
                   <div className={`core-block rf ${activeStep >= 0 ? 'active' : ''}`}><FiGitBranch /><span>REG</span></div>
-                  <div className={`core-block ctrl ${activeStep >= 2 ? 'active' : ''}`}><FiSliders /><span>CTRL</span></div>
-                  <div className={`core-block mem ${activeStep >= 4 ? 'active' : ''}`}><FiCpu /><span>MEM</span></div>
+                  <div className={`core-block ctrl ${activeStep >= 3 ? 'active' : ''}`}><FiSliders /><span>CTRL</span></div>
+                  <div className={`core-block mem ${activeStep >= 5 ? 'active' : ''}`}><FiCpu /><span>MEM</span></div>
                 </div>
               </motion.div>
               {/* Outer wafer pads */}
@@ -155,3 +164,4 @@ export default function FeaturedProject({ project, onViewDetails }) {
     </div>
   );
 }
+

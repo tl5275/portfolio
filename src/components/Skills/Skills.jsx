@@ -7,6 +7,7 @@ import { FiCpu, FiLayers, FiSliders, FiActivity } from 'react-icons/fi';
 import { GiProcessor, GiCircuitry } from 'react-icons/gi';
 import { SiPython, SiC, SiAltiumdesigner, SiStmicroelectronics, SiArduino } from 'react-icons/si';
 import { resumeData } from '../../data/resumeData';
+import PortalTooltip from '../Common/PortalTooltip';
 import './Skills.css';
 
 // Map skill names to icons
@@ -73,29 +74,44 @@ const badgeItemVariants = {
 // Individual Skill badge component with Rich Tooltip
 function SkillBadge({ skill }) {
   const [hovered, setHovered] = useState(false);
+  const [rect, setRect] = useState(null);
+  const badgeRef = useRef(null);
+
+  const handleMouseEnter = () => {
+    if (badgeRef.current) {
+      setRect(badgeRef.current.getBoundingClientRect());
+    }
+    setHovered(true);
+  };
+
+  const handleMouseLeave = () => {
+    setHovered(false);
+  };
 
   return (
-    <motion.div 
-      className="skill-badge-wrapper"
-      variants={badgeItemVariants}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      style={{ position: 'relative' }}
-    >
-      <div className="skill-badge">
-        {getSkillIcon(skill.name)}
-        {skill.name}
-      </div>
+    <>
+      <motion.div 
+        ref={badgeRef}
+        className="skill-badge-wrapper"
+        variants={badgeItemVariants}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        onFocus={handleMouseEnter}
+        onBlur={handleMouseLeave}
+        tabIndex={0}
+        aria-haspopup="true"
+        aria-label={`Skill details for ${skill.name}`}
+        style={{ display: 'inline-block' }}
+      >
+        <div className="skill-badge">
+          {getSkillIcon(skill.name)}
+          {skill.name}
+        </div>
+      </motion.div>
 
       <AnimatePresence>
-        {hovered && (
-          <motion.div
-            className="skill-tooltip glass-panel"
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.95 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-          >
+        {hovered && rect && (
+          <PortalTooltip active={hovered} targetRect={rect}>
             {/* Header: Skill Name & Proficiency */}
             <div className="tooltip-header">
               <span className="tooltip-skill-name">{skill.name}</span>
@@ -110,21 +126,25 @@ function SkillBadge({ skill }) {
               />
             </div>
 
-            {/* Related Tech */}
-            {skill.relatedTech && skill.relatedTech.length > 0 && (
+            {/* Description */}
+            {skill.description && (
               <div className="tooltip-meta-section">
-                <span className="tooltip-meta-label">Related Tech</span>
-                <div className="tooltip-tags">
-                  {skill.relatedTech.map(tech => (
-                    <span key={tech} className="tooltip-tag">{tech}</span>
-                  ))}
-                </div>
+                <span className="tooltip-meta-label">Description</span>
+                <span className="tooltip-description-text">{skill.description}</span>
+              </div>
+            )}
+
+            {/* Practical Application */}
+            {skill.practicalApplication && (
+              <div className="tooltip-meta-section">
+                <span className="tooltip-meta-label">Practical Application</span>
+                <span className="tooltip-application-text">{skill.practicalApplication}</span>
               </div>
             )}
 
             {/* Related Projects */}
             {skill.relatedProjects && skill.relatedProjects.length > 0 && (
-              <div className="tooltip-meta-section" style={{ marginTop: '10px' }}>
+              <div className="tooltip-meta-section">
                 <span className="tooltip-meta-label">Applied In</span>
                 <div className="tooltip-projects">
                   {skill.relatedProjects.map(proj => (
@@ -133,12 +153,13 @@ function SkillBadge({ skill }) {
                 </div>
               </div>
             )}
-          </motion.div>
+          </PortalTooltip>
         )}
       </AnimatePresence>
-    </motion.div>
+    </>
   );
 }
+
 
 export default function Skills() {
   const { skills } = resumeData;

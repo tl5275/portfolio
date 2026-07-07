@@ -44,6 +44,13 @@ export default function Projects() {
     card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0)';
   };
 
+  const handleKeyDown = (e, project) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setActiveModal(project);
+    }
+  };
+
   return (
     <section id="projects" className="projects-section">
       <div className="section-title-container">
@@ -69,6 +76,11 @@ export default function Projects() {
             onMouseMove={(e) => handleMouseMove(e, idx)}
             onMouseLeave={() => handleMouseLeave(idx)}
             onClick={() => setActiveModal(project)}
+            onKeyDown={(e) => handleKeyDown(e, project)}
+            tabIndex={0}
+            role="button"
+            aria-haspopup="dialog"
+            aria-label={`Open details for ${project.title}`}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-10%" }}
@@ -96,7 +108,7 @@ export default function Projects() {
               <div className="project-btn-group">
                 <Magnetic strength={0.15}>
                   <span className="project-more-btn clickable-magnetic">
-                    Exploration Details
+                    Explore Project
                     <FiArrowRight />
                   </span>
                 </Magnetic>
@@ -105,6 +117,8 @@ export default function Projects() {
           </motion.div>
         ))}
       </div>
+
+
 
       {/* Expandable Project Details Premium Modal */}
       <AnimatePresence>
